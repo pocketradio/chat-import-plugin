@@ -1,0 +1,9 @@
+{
+  "id": "chatgpt-share-importer",
+  "name": "ChatGPT Share Importer",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Import public ChatGPT share links into clean Markdown notes.",
+  "author": "Local plugin built for this vault",
+  "isDesktopOnly": false
+}

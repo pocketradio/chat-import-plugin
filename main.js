@@ -20,7 +20,7 @@ module.exports = class ChatGPTShareImporter extends Plugin {
     const notice = new Notice("Importing ChatGPT conversation…", 0);
     try {
       const result = await fetchConversation(requestUrl, url);
-      const path = await importConversation(this.app.vault, normalizePath, this.settings, result);
+      const path = await importConversation(this.app.vault, normalizePath, this.settings, result, requestUrl);
       notice.hide(); new Notice(`Imported ${result.messages.length} messages into ${path}`);
     } catch (error) {
       notice.hide(); new Notice(`Import failed: ${error && error.message ? error.message : String(error)}`, 10000);

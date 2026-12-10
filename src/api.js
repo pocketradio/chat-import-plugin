@@ -1,5 +1,5 @@
 const { parseShareUrl } = require("./url");
-const { extractMessages } = require("./parser");
+const { extractMessages, collectAssets } = require("./parser");
 
 async function fetchConversation(request, input) {
   const { id, canonical } = parseShareUrl(input);
@@ -8,7 +8,13 @@ async function fetchConversation(request, input) {
   let data;
   try { data = response.json; } catch { data = JSON.parse(response.text); }
   if (!data || typeof data !== "object") throw new Error("ChatGPT returned an invalid conversation payload.");
-  return { data, sourceUrl: canonical, messages: extractMessages(data) };
+  return {
+    data,
+    sourceUrl: canonical,
+    conversationId: data.conversation_id || data.conversationId || data.id || "",
+    assets: collectAssets(data),
+    messages: extractMessages(data),
+  };
 }
 
 module.exports = { fetchConversation };

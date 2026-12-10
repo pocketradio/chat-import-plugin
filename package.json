@@ -1,0 +1,10 @@
+{
+  "name": "chat-import-plugin",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Obsidian plugin for importing public ChatGPT share links into Markdown.",
+  "scripts": {
+    "test": "node --test test",
+    "check": "node --check main.js && node --test test"
+  }
+}
